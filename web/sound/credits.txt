@@ -1,0 +1,33 @@
+《楼下那群猫》联机试玩版 0.1　声音制作记录
+
+配乐
+
+Coffee House Bump　/　OatCog　/　CC0
+https://opengameart.org/content/coffee-house-bump
+白天在小区闲逛时播放，间歇留出环境声。
+
+Cozy Puzzle In-Game 1　/　MintoDog　/　CC0
+https://opengameart.org/content/cozy-puzzle-in-game-1
+鱼摊的铁盘掉下去时切入，追逐过后淡出。
+
+猫叫
+
+Cat Purr & Meow　/　Kerzoven　/　CC0
+https://opengameart.org/content/cat-purr-meow
+使用了讨饭声、轻叫、亲近时的呼噜和睡眠呼噜。
+
+Cat_growl.wav　/　Islabonita　/　CC0
+https://freesound.org/people/Islabonita/sounds/471059/
+“老吴”用约 86.60 至 87.14 秒的开口拼接 75.98 至 77.12 秒的滑音。
+“内个”用约 101 至 104 秒的短叫重新分节，接约 109 至 110 秒的收尾。
+另做了叼鱼时的含混叫声和街坊猫的回应。
+
+catHisses.wav　/　Zabuhailo　/　CC0
+https://freesound.org/people/Zabuhailo/sounds/146960/
+截取哈气，处理了低频和起止点。
+
+上述五项素材的来源与许可核对记录来自 v0.3 选材包。CC0 说明见
+https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans
+两段 Freesound 猫叫取自平台提供的试听文件。两句梗声是本作重剪的试玩版本，未确认与参考视频的原录音相同。
+敲碗、铁盘、雨滴、狗叫、打击和提示音由本作通过 Web Audio 实时合成。居民回话用文字气泡搭配提示音。
+

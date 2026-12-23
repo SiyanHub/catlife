@@ -1,0 +1,23 @@
+{
+  "name": "catlife",
+  "version": "0.4.0",
+  "description": "楼下那群猫 · 轻生存联机试玩",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "three": "0.180.0",
+    "ws": "8.23.3"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  },
+  "private": true
+}

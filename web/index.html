@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#29443b"><title>楼下那群猫 · 榕树里</title>
+<link rel="icon" href="cat.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head><body>
+<canvas id="view"></canvas>
+<div id="cover"><div id="gate">
+<header id="logo"><div class="seal">榕 树 里 <span>·</span> 猫 咪 生 活 记</div>
+<h1 aria-label="楼下那群猫"><b>楼</b><b>下</b><b>那</b><b>群</b><b>猫</b></h1></header>
+<form id="entry" class="paper">
+<div class="row"><label for="nick">我的名字</label><div class="field"><input id="nick" maxlength="7" value="小橘" autocomplete="off" aria-label="猫咪名字"><button type="button" id="random" data-i="dice" title="换个名字"></button></div></div>
+<div class="row"><label>选个花色</label><strong id="coat">橘白</strong></div>
+<div id="skins"></div>
+<div class="minirow">
+<button type="button" id="paintOpen" class="paint-open"><i data-i="palette"></i><span>手绘花色</span><b id="paintState">未启用</b></button>
+<button type="button" id="profileOpen" class="paint-open profile-open"><i data-i="paw"></i><span>档案衣柜</span><b id="profileSummary">Lv.1 · ◆ 24</b></button>
+</div>
+<div id="enterCode" hidden><input id="code" type="text" inputmode="numeric" maxlength="4" placeholder="输入 4 位房间码" autocomplete="off" aria-label="房间码"></div>
+<div class="buttons"><button id="start" class="primary" disabled><i data-i="paw"></i><span>准备中…</span></button>
+<button id="friend" type="button"><i data-i="friends"></i><span>找朋友</span></button></div>
+<button type="button" id="practice" disabled><i data-i="paw"></i>和花卷试两招<span>›</span></button>
+<div id="loadbar" hidden><i></i></div>
+<div id="status" role="status">正在铺开小区地图…</div>
+</form></div><div id="turnCat"><button id="prev" data-i="left" aria-label="上一只"></button><span id="skinName">橘白</span><button id="next" data-i="right" aria-label="下一只"></button></div>
+<div id="version">联机试玩版　0.4</div></div>
+<div id="hud" hidden>
+<div id="labels"></div>
+<div id="profile" class="hudbox">
+<div class="row who"><b id="catname"></b><small id="face"></small></div>
+<div id="needs"></div>
+<div id="mouth"></div>
+<small id="when"></small>
+</div>
+<button id="invite" class="glass" title="邀请朋友"><i data-i="friends"></i><b id="room"></b><small id="population"></small></button>
+<button id="mini" class="hudbox" title="小区地图（M）"><canvas id="radar" width="256" height="256"></canvas><span>地图 M</span></button>
+<div id="hint" class="glass"></div><div id="toast"></div><div id="alert"></div>
+<div id="fight" hidden><div id="duelBars"></div><div id="ticker"></div></div>
+<div id="stick"><div></div></div>
+<div id="buttons">
+<button data-a="jump" data-key="空格" class="round jump"><i data-i="up"></i><span>跳</span></button>
+<button data-a="wu" data-key="Q" class="round"><i data-i="audio"></i>老吴</button>
+<button data-a="nei" data-key="C" class="round"><i data-i="audio"></i>内个</button>
+<button data-a="hiss" data-key="X" class="round"><i data-i="shield"></i>哈气</button>
+<button data-a="attack" data-key="F" class="round slap"><i data-i="paw"></i><span id="swipe">出爪</span></button>
+</div>
+<button id="use" data-a="use" class="primary actkey" hidden></button>
+<button id="eat" data-a="eat" class="glass" hidden>吃鱼 G</button>
+<button data-a="poop" data-key="B" class="round minor" id="poop"><i data-i="poop"></i>拉屎</button>
+<button data-a="gum" data-key="G" class="round minor" id="gum" hidden><i data-i="plus"></i>口香糖</button>
+<button id="escape" class="glass" data-a="flee" hidden>长按逃跑 T</button>
+<div id="moveHint">W A S D　走动　 ·　拖动视角　 ·　滚轮拉近</div>
+<div id="objective"></div><button id="again" class="glass" hidden>再和花卷打一局</button>
+</div>
+<div id="toolbar"><button id="party" title="队伍 · Y 邀请附近落单的猫"><i data-i="friends"></i><b id="partyBadge" hidden></b></button><button id="cam" title="切换视角 V" data-i="eye" hidden></button><button id="photo" title="拍照 P" data-i="camera" hidden></button><button id="sound" data-i="sound" title="声音开关"></button><button id="help" title="操作说明" data-i="help"></button><button id="options" title="设置" data-i="gear"></button></div>
+<dialog id="dialog" class="paper"><div class="row"><h2></h2><button id="close" data-i="close" aria-label="关闭"></button></div><div id="body"></div></dialog>
+<dialog id="paintDialog" class="paintpaper">
+ <div class="paint-head"><div><small>CAT COAT ATELIER</small><h2>猫猫手绘工坊</h2></div><button id="paintClose" type="button" data-i="close" aria-label="关闭手绘"></button></div>
+ <div class="paint-layout">
+  <section class="paint-stage">
+   <div id="paintLayers"></div>
+   <div class="paint-board"><canvas id="paintGuide" width="512" height="512"></canvas><canvas id="paintCanvas" width="512" height="512"></canvas></div>
+   <p id="paintTip"></p>
+  </section>
+  <aside class="paint-side">
+   <label class="paint-label">毛色盘</label>
+   <div id="paintSwatches"></div>
+   <div class="paint-row"><label>自定义墨色<input id="paintColor" type="color" value="#d67a35"></label><span id="paintDot"></span></div>
+   <label class="paint-label">笔刷粗细 <input id="paintSize" type="range" min="6" max="52" value="22"></label>
+   <div class="paint-actions"><button id="paintErase" type="button">橡皮</button><button id="paintUndo" type="button">撤销</button><button id="paintClear" type="button">清空这一层</button></div>
+   <div class="paint-note"><b>画法</b><p>直接按住拖动就能画。空白处会保留当前基础花色，所以可以先选一只橘白或三花，再叠上自己的斑纹、白袜和小胡子。</p><p id="paintCount">0 笔</p></div>
+   <button id="paintPlain" type="button" class="secondary">恢复基础花色</button>
+  </aside>
+ </div>
+ <div class="paint-foot"><span>颜色和笔画会保存在这台设备上，联机时朋友也能看到。</span><button id="paintApply" type="button" class="primary">保存并穿在我的猫身上</button></div>
+</dialog>
+<div id="flash"></div><script type="module" src="main.js"></script>
+</body></html>
